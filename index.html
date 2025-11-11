@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Paradise Maldives - Authentic Local Tours</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* A small fix to ensure images in cards don't distort */
+        .card-image {
+            width: 100%;
+            height: 224px; /* 14rem */
+            object-fit: cover;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-blue': '#004A6E',
+                        'brand-teal': '#008B8A',
+                        'brand-gold': '#F7B500',
+                        'brand-light': '#F0F8FF',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-white text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white sticky top-0 z-50 shadow-md">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-3xl font-bold text-brand-blue">
+                Secret Paradise
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#" class="text-gray-700 hover:text-brand-teal">Home</a>
+                <a href="#tours" class="text-gray-700 hover:text-brand-teal">Our Tours</a>
+                <a href="#blog" class="text-gray-700 hover:text-brand-teal">Our Stories</a>
+                <a href="#about" class="text-gray-700 hover:text-brand-teal">About Us</a>
+                <a href="#" class="text-gray-700 hover:text-brand-teal">Responsible Travel</a>
+                <a href="#contact" class="text-gray-700 hover:text-brand-teal">Contact</a>
+            </div>
+
+            <!-- Language & CTA -->
+            <div class="hidden md:flex items-center space-x-4">
+                
+                <!-- LANGUAGE DROPDOWN (DESKTOP) -->
+                <div class="relative">
+                    <button id="lang-btn" class="flex items-center text-sm text-gray-600 hover:text-brand-blue focus:outline-none">
+                        <i class="fas fa-globe mr-1"></i>
+                        <span>EN</span>
+                        <i class="fas fa-chevron-down text-xs ml-1"></i>
+                    </button>
+                    <div id="lang-menu" class="hidden absolute right-0 mt-2 w-36 bg-white rounded-lg shadow-xl z-50 border transition-all duration-200 ease-out transform opacity-0 scale-95">
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-brand-light font-bold">English (EN)</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-brand-light">Deutsch (DE)</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-brand-light">中文 (ZH)</a>
+                    </div>
+                </div>
+
+                <a href="#tours" class="bg-brand-gold text-white px-5 py-2 rounded-lg font-semibold shadow-lg hover:bg-opacity-90 transition-transform transform hover:scale-105">
+                    Book Now
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-brand-blue focus:outline-none">
+                <i class="fas fa-bars fa-2x"></i>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <a href="#" class="block px-6 py-3 text-gray-700 hover:bg-brand-light">Home</a>
+            <a href="#tours" class="block px-6 py-3 text-gray-700 hover:bg-brand-light">Our Tours</a>
+            <a href="#blog" class="block px-6 py-3 text-gray-700 hover:bg-brand-light">Our Stories</a>
+            <a href="#about" class="block px-6 py-3 text-gray-700 hover:bg-brand-light">About Us</a>
+            <a href="#" class="block px-6 py-3 text-gray-700 hover:bg-brand-light">Responsible Travel</a>
+            <a href="#contact" class="block px-6 py-3 text-gray-700 hover:bg-brand-light">Contact</a>
+            
+            <div class="px-6 py-4 border-t border-gray-100">
+                <a href="#tours" class="block w-full text-center bg-brand-gold text-white px-5 py-2 rounded-lg font-semibold shadow-lg hover:bg-opacity-90">
+                    Book Now
+                </a>
+                
+                <!-- LANGUAGE DROPDOWN (MOBILE) -->
+                <div class="relative mt-4">
+                    <button id="mobile-lang-btn" class="w-full flex justify-center items-center text-sm text-gray-600 hover:text-brand-blue focus:outline-none">
+                        <i class="fas fa-globe mr-1"></i>
+                        <span>English (EN)</span>
+                        <i class="fas fa-chevron-down text-xs ml-1"></i>
+                    </button>
+                    <div id="mobile-lang-menu" class="hidden w-full mt-2 bg-white rounded-lg shadow-xl z-50 border transition-all duration-200 ease-out transform opacity-0 scale-95">
+                        <a href="#" class="block px-4 py-2 text-sm text-center text-gray-700 hover:bg-brand-light font-bold">English (EN)</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-center text-gray-700 hover:bg-brand-light">Deutsch (DE)</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-center text-gray-700 hover:bg-brand-light">中文 (ZH)</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-[70vh] min-h-[500px] flex items-center text-white">
+        <div class="absolute inset-0 bg-black opacity-40"></div>
+        <!-- IMAGE FIX: Replaced with high-quality, reliable Pexels image -->
+        <img src="https://images.pexels.com/photos/1430677/pexels-photo-1430677.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="A local guide and tourists snorkeling in clear Maldivian water" class="absolute inset-0 w-full h-full object-cover">
+        
+        <div class="relative container mx-auto px-6 z-10 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">
+                Discover the <span class="text-brand-gold">Real</span> Maldives
+            </h1>
+            <p class="text-lg md:text-2xl mb-8 font-light">
+                Award-winning, sustainable tours led by 100% local guides.
+            </p>
+            <a href="#tours" class="bg-brand-gold text-white px-8 py-3 rounded-lg text-lg font-semibold shadow-xl hover:bg-opacity-90 transition-transform transform hover:scale-105">
+                Explore Our Tours
+            </a>
+        </div>
+    </section>
+
+    <!-- Trust Bar - PHYSICAL EVIDENCE -->
+    <section class="bg-brand-light">
+        <div class="container mx-auto px-6 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <!-- These are text-based placeholders for specific awards, which is appropriate -->
+            <div class="flex flex-col items-center justify-center">
+                <img src="https://placehold.co/150x50/FFFFFF/004A6E?text=Wanderlust+Award+2022" alt="Wanderlust Sustainability Initiative Award" class="h-10 mb-2">
+                <p class="text-sm text-brand-blue font-semibold">Top 10 Sustainability Initiative</p>
+            </div>
+            <div class="flex flex-col items-center justify-center">
+                <img src="https://placehold.co/150x50/FFFFFF/004A6E?text=ICRT+Award+2023" alt="ICRT Responsible Tourism Award" class="h-10 mb-2">
+                <p class="text-sm text-brand-blue font-semibold">Best for Nature-Positive Tourism</p>
+            </div>
+            <div class="flex flex-col items-center justify-center">
+                <div class="flex items-center text-brand-gold text-2xl">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="text-sm text-brand-blue font-semibold mt-2">5-Star TripAdvisor Rating</p>
+            </div>
+            <div class="flex flex-col items-center justify-center">
+                <i class="fas fa-users text-3xl text-brand-teal mb-2"></i>
+                <p class="text-sm text-brand-blue font-semibold">100% Maldivian Guides</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Tours - FIXES BOOKING PROCESS -->
+    <section id="tours" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-brand-blue mb-2">Our Most Popular Tours</h2>
+            <p class="text-lg text-center text-gray-600 mb-10">Real-time availability. Book your adventure today.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Tour Card 1 -->
+                <div class="bg-white rounded-lg shadow-xl overflow-hidden flex flex-col transition-transform transform hover:scale-105">
+                    <!-- IMAGE FIX: Replaced with high-quality, reliable Pexels image -->
+                    <img src="https://images.pexels.com/photos/3601426/pexels-photo-3601426.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Local Island Hopping" class="card-image">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-brand-blue mb-2">7-Night North Malé Island Hopping</h3>
+                        <p class="text-gray-600 mb-4 flex-grow">Experience authentic local life, culture, and stunning nature across three unique islands.</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-lg font-bold text-brand-teal">$1,499 / person</span>
+                            <span class="text-sm text-gray-500"><i class="fas fa-clock mr-1"></i> 7 Days</span>
+                        </div>
+                        <a href="#" class="w-full text-center bg-brand-gold text-white px-6 py-2 rounded-lg font-semibold shadow-lg hover:bg-opacity-90">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Tour Card 2 -->
+                <div class="bg-white rounded-lg shadow-xl overflow-hidden flex flex-col transition-transform transform hover:scale-105">
+                    <!-- IMAGE FIX: Replaced with high-quality, reliable Pexels image -->
+                    <img src="https://images.pexels.com/photos/2773940/pexels-photo-2773940.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Malé Food Tour" class="card-image">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-brand-blue mb-2">Malé & Villimalé "Local Food" Tour</h3>
+                        <p class="text-gray-600 mb-4 flex-grow">Taste the real Maldives. Explore local markets and family homes with a resident guide.</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-lg font-bold text-brand-teal">$85 / person</span>
+                            <span class="text-sm text-gray-500"><i class="fas fa-clock mr-1"></i> 4 Hours</span>
+                        </div>
+                        <a href="#" class="w-full text-center bg-brand-gold text-white px-6 py-2 rounded-lg font-semibold shadow-lg hover:bg-opacity-90">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tour Card 3 -->
+                <div class="bg-white rounded-lg shadow-xl overflow-hidden flex flex-col transition-transform transform hover:scale-105">
+                    <!-- IMAGE FIX: Replaced with high-quality, reliable Pexels image -->
+                    <img src="https://images.pexels.com/photos/847393/pexels-photo-847393.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Marine Conservation Snorkeling" class="card-image">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-brand-blue mb-2">Marine Conservation Snorkel</h3>
+                        <p class="text-gray-600 mb-4 flex-grow">Join a marine biologist to learn about coral reefs and our conservation efforts first-hand.</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-lg font-bold text-brand-teal">$110 / person</span>
+                            <span class="text-sm text-gray-500"><i class="fas fa-clock mr-1"></i> Half Day</span>
+                        </div>
+                        <a href="#" class="w-full text-center bg-brand-gold text-white px-6 py-2 rounded-lg font-semibold shadow-lg hover:bg-opacity-90">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet The Guides - PEOPLE STRATEGY -->
+    <section id="about" class="py-16 bg-brand-light">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-brand-blue mb-10">Meet Your Local Guides</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <!-- Guide 1 -->
+                <div class="flex flex-col items-center">
+                    <!-- IMAGE FIX: Replaced with high-quality, reliable Pexels image -->
+                    <img src="https://images.pexels.com/photos/937481/pexels-photo-937481.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Local Guide Ahmed" class="w-40 h-40 rounded-full object-cover mb-4 shadow-lg">
+                    <h4 class="text-xl font-bold text-brand-blue">Ahmed "Kamey"</h4>
+                    <p class="text-brand-teal font-semibold mb-2">Lead Guide & Marine Expert</p>
+                    <p class="text-gray-600">"For me, showing you our coral reefs is not a job, it's my passion. Let's protect this paradise together."</p>
+                </div>
+                <!-- Guide 2 -->
+                <div class="flex flex-col items-center">
+                    <!-- IMAGE FIX: Replaced with high-quality, reliable Pexels image -->
+                    <img src="https://images.pexels.com/photos/1181519/pexels-photo-1181519.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Local Guide Fathima" class="w-40 h-40 rounded-full object-cover mb-4 shadow-lg">
+                    <h4 class="text-xl font-bold text-brand-blue">Fathima "Fara"</h4>
+                    <p class="text-brand-teal font-semibold mb-2">Cultural & Food Guide</p>
+                    <p class="text-gray-600">"The best way to know our culture is through our food. I can't wait to introduce you to my family's recipes!"</p>
+                </div>
+                <!-- Guide 3 -->
+                <div class="flex flex-col items-center">
+                    <!-- IMAGE FIX: Replaced with high-quality, reliable Pexels image -->
+                    <img src="https://images.pexels.com/photos/1065084/pexels-photo-1065084.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Local Guide Ali" class="w-40 h-40 rounded-full object-cover mb-4 shadow-lg">
+                    <h4 class="text-xl font-bold text-brand-blue">Ali "Maadey"</h4>
+                    <p class="text-brand-teal font-semibold mb-2">Island Hopping Specialist</p>
+                    <p class="text-gray-600">"I've lived on these islands my whole life. Let me show you the secret spots no one else knows."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Stories (Blog) - SEO STRATEGY -->
+    <section id="blog" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-brand-blue mb-10">Our Stories & Travel Tips</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Blog Post 1 -->
+                <div class="bg-white rounded-lg shadow-xl overflow-hidden flex flex-col">
+                    <!-- IMAGE FIX: Replaced with high-quality, reliable Pexels image -->
+                    <img src="https://images.pexels.com/photos/1556706/pexels-photo-1556706.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Family on Local Island" class="card-image">
+                    <div class="p-6">
+                        <p class="text-sm text-brand-teal font-semibold mb-1">FOR THE MODERN FAMILY</p>
+                        <h3 class="text-xl font-bold text-brand-blue mb-3">Maldives Guesthouse vs. Resort: What's Best for a Family?</h3>
+                        <p class="text-gray-600 mb-4">We break down the safety, cost, and educational value for your next family adventure.</p>
+                        <a href="#" class="font-semibold text-brand-teal hover:text-brand-blue">Read More <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+                <!-- Blog Post 2 - ALIGNMENT FIX: Corrected image link -->
+                <div class="bg-white rounded-lg shadow-xl overflow-hidden flex flex-col">
+                    <!-- IMAGE FIX: Replaced with high-quality, reliable Pexels image (and fixed typo) -->
+                    <img src="https://images.pexels.com/photos/3765033/pexels-photo-3765033.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Local Maldivian Culture" class="card-image">
+                    <div class="p-6">
+                        <p class="text-sm text-brand-teal font-semibold mb-1">CULTURAL INSIGHT</p>
+                        <h3 class="text-xl font-bold text-brand-blue mb-3">What to Wear on a Maldives Local Island (A Guide for 2026)</h3>
+                        <p class="text-gray-600 mb-4">A simple, respectful guide to dressing for beaches, towns, and local excursions.</p>
+                        <a href="#" class="font-semibold text-brand-teal hover:text-brand-blue">Read More <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+                <!-- Blog Post 3 -->
+                <div class="bg-white rounded-lg shadow-xl overflow-hidden flex flex-col">
+                    <!-- IMAGE FIX: Replaced unreliable link with a new, stable, and RELEVANT snorkeling image -->
+                    <img src="https://images.pexels.com/photos/1638662/pexels-photo-1638662.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Marine Life" class="card-image">
+                    <div class="p-6">
+                        <p class="text-sm text-brand-teal font-semibold mb-1">MARINE CONSERVATION</p>
+                        <h3 class="text-xl font-bold text-brand-blue mb-3">How to be a Responsible Snorkeler in the Maldives</h3>
+                        <p class="text-gray-600 mb-4">Our guides share 5 tips to protect the coral reefs you came to see.</p>
+                        <a href="#" class="font-semibold text-brand-teal hover:text-brand-blue">Read More <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead Magnet - EMAIL STRATEGY -->
+    <section class="bg-brand-blue text-white py-16">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-4">Get Our FREE Responsible Travel Guide</h2>
+            <p class="text-lg text-gray-200 mb-8 max-w-2xl mx-auto">
+                Download our 10-page guide on how to see the *real* Maldives, with travel tips, cultural etiquette, and our favorite hidden gems.
+            </p>
+            <form class="flex flex-col md:flex-row justify-center max-w-lg mx-auto">
+                <input type="email" placeholder="Enter your email" class="w-full md:w-2/3 px-4 py-3 rounded-lg md:rounded-r-none text-gray-800 focus:outline-none" required>
+                <button type="submit" class="w-full md:w-1/3 bg-brand-gold text-white px-6 py-3 rounded-lg md:rounded-l-none font-semibold shadow-lg hover:bg-opacity-90 mt-2 md:mt-0">
+                    Download Now
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Testimonials - SOCIAL PROOF -->
+    <section class="py-16 bg-brand-light">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-brand-blue mb-10">What Our Guests Say</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <!-- IMAGE FIX: Replaced with high-quality, reliable Pexels image -->
+                        <img src="https://images.pexels.com/photos/762080/pexels-photo-762080.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Guest Sophie L." class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h5 class="font-bold text-brand-blue">Sophie L.</h5>
+                            <p class="text-sm text-gray-500">London, UK | <span class="text-brand-gold">Conscious Explorer</span></p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"This was the most authentic travel experience of my life. My guide, Kamey, was incredible. I learned so much about the local culture and marine life. This is NOT a resort tour... it's so much better."</p>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <!-- IMAGE FIX: Replaced with high-quality, reliable Pexels image -->
+                        <img src="https://images.pexels.com/photos/1128318/pexels-photo-1128318.jpeg?auto=compress&cs=tinysrgb&w=200" alt="The Miller Family" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h5 class="font-bold text-brand-blue">The Miller Family</h5>
+                            <p class="text-sm text-gray-500">Berlin, DE | <span class="text-brand-gold">Modern Family</span></p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"We were worried about bringing our teens to a local island, but Secret Paradise made it safe and so educational. Our guide Fara was a joy. The kids learned more in one day than a week at a resort."</p>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <!-- IMAGE FIX: Replaced with high-quality, reliable Pexels image -->
+                        <img src="https://images.pexels.com/photos/1516680/pexels-photo-1516680.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Guest David R." class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h5 class="font-bold text-brand-blue">David R.</h5>
+                            <p class="text-sm text-gray-500">New York, USA</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"I only had one day from my resort. The Malé city and food tour was a highlight of my trip. It's amazing to see how much positive impact this company has on its community."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-brand-blue text-gray-300 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- About -->
+                <div>
+                    <h5 class="text-xl font-bold text-white mb-4">Secret Paradise</h5>
+                    <p class="text-sm mb-4">Award-winning, sustainable, and authentic local travel experiences in the Maldives since 2012.</p>
+                    <div class="flex space-x-4 text-lg">
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="text-xl font-bold text-white mb-4">Quick Links</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about" class="hover:text-white">About Us</a></li>
+                        <li><a href="#tours" class="hover:text-white">All Tours</a></li>
+                        <li><a href="#blog" class="hover:text-white">Our Blog</a></li>
+                        <li><a href="#" class="hover:text-white">Responsible Travel</a></li>
+                        <li><a href="#" class="hover:text-white">FAQs</a></li>
+                    </ul>
+                </div>
+                <!-- Our Tours -->
+                <div>
+                    <h5 class="text-xl font-bold text-white mb-4">Our Tours</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white">Multi-Day Island Hopping</a></li>
+                        <li><a href="#" class="hover:text-white">Malé & Villimalé Day Tours</a></li>
+                        <li><a href="#" class="hover:text-white">Marine Conservation</a></li>
+                        <li><a href="#" class="hover:text-white">Private & Tailor-Made</a></li>
+                    </ul>
+                </div>
+                <!-- Contact -->
+                <div>
+                    <h5 class="text-xl font-bold text-white mb-4">Contact Us</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-2"></i>
+                            <span>Malé, Maldives</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mt-1 mr-2"></i>
+                            <span>+960 123 4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-2"></i>
+                            <span>info@secretparadise.mv</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm">
+                <p>&copy; 2026 Secret Paradise Maldives. All Rights Reserved. | <a href="#" class="hover:text-white">Terms & Conditions</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT for dropdowns -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.onclick = () => {
+            mobileMenu.classList.toggle('hidden');
+        };
+
+        // Desktop Language Dropdown
+        const langBtn = document.getElementById('lang-btn');
+        const langMenu = document.getElementById('lang-menu');
+        langBtn.onclick = (e) => {
+            e.stopPropagation(); // Prevents window.onclick from closing it immediately
+            const isHidden = langMenu.classList.contains('hidden');
+            if (isHidden) {
+                langMenu.classList.remove('hidden');
+                setTimeout(() => { // Allow element to be displayed before transitioning
+                    langMenu.classList.remove('opacity-0', 'scale-95');
+                    langMenu.classList.add('opacity-100', 'scale-100');
+                }, 10);
+            } else {
+                langMenu.classList.remove('opacity-100', 'scale-100');
+                langMenu.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => { // Wait for transition to finish before hiding
+                    langMenu.classList.add('hidden');
+                }, 200);
+            }
+        };
+
+        // Mobile Language Dropdown
+        const mobileLangBtn = document.getElementById('mobile-lang-btn');
+        const mobileLangMenu = document.getElementById('mobile-lang-menu');
+        mobileLangBtn.onclick = (e) => {
+            e.stopPropagation();
+            const isHidden = mobileLangMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileLangMenu.classList.remove('hidden');
+                setTimeout(() => {
+                    mobileLangMenu.classList.remove('opacity-0', 'scale-95');
+                    mobileLangMenu.classList.add('opacity-100', 'scale-100');
+                }, 10);
+            } else {
+                mobileLangMenu.classList.remove('opacity-100', 'scale-100');
+                mobileLangMenu.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => {
+                    mobileLangMenu.classList.add('hidden');
+                }, 200);
+            }
+
+            // Update mobile button text on selection (optional but good UX)
+            mobileLangMenu.querySelectorAll('a').forEach(link => {
+                link.onclick = () => {
+                    mobileLangBtn.querySelector('span').textContent = link.textContent;
+                }
+            });
+        };
+        
+        // Update desktop button text on selection (optional but good UX)
+        langMenu.querySelectorAll('a').forEach(link => {
+            link.onclick = () => { // <-- FIXED THE TYPO HERE
+                langBtn.querySelector('span').textContent = link.textContent.split(' ')[1].replace('(', '').replace(')', '');
+            }
+        });
+
+        // Click outside to close dropdowns
+        window.onclick = () => {
+            if (!langMenu.classList.contains('hidden')) {
+                langMenu.classList.remove('opacity-100', 'scale-100');
+                langMenu.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => {
+                    langMenu.classList.add('hidden');
+                }, 200);
+            }
+            if (!mobileLangMenu.classList.contains('hidden')) {
+                mobileLangMenu.classList.remove('opacity-100', 'scale-100');
+                mobileLangMenu.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => {
+                    mobileLangMenu.classList.add('hidden');
+                }, 200);
+            }
+        };
+    </script>
+</body>
+</html>
